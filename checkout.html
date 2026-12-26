@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MemoBox 结账</title>
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; background: #f8f9fa; color: #222; }
+    .card { background: #fff; padding: 32px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); max-width: 420px; text-align: center; }
+    h1 { font-size: 20px; margin-bottom: 12px; }
+    #status { margin: 16px 0; font-size: 15px; color: #444; }
+    button { background: #111; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-size: 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>MemoBox Pro 买断 ($1)</h1>
+    <div id="status">正在准备结账页面...</div>
+    <button id="retryBtn" style="display:none;">重新打开结账页</button>
+  </div>
+  <script>
+    (function () {
+      const statusEl = document.getElementById('status');
+      const retryBtn = document.getElementById('retryBtn');
+      const params = new URLSearchParams(window.location.search);
+      const ptxn = params.get('_ptxn');
+      const paid = params.get('paid');
+      const token = 'live_0b1df68799bde37ba1fd6037161';
+
+      if (paid === '1') {
+        statusEl.textContent = '支付成功，请返回扩展并点击刷新';
+        return;
+      }
+      if (!token) {
+        statusEl.textContent = '配置错误：缺少 Client-side Token';
+        return;
+      }
+      if (!ptxn) {
+        statusEl.textContent = '缺少交易参数 _ptxn，请返回扩展重新点击解锁';
+        return;
+      }
+      if (typeof Paddle === 'undefined') {
+        statusEl.textContent = 'Paddle.js 加载失败';
+        return;
+      }
+
+      try {
+        Paddle.Initialize({ token: token });
+      } catch (err) {
+        statusEl.textContent = 'Paddle 初始化失败：' + err.message;
+        return;
+      }
+
+      function openCheckout() {
+        try {
+          Paddle.Checkout.open({
+            transactionId: ptxn,
+            eventCallback: function (event) {
+              if (event && event.name === 'checkout.completed') {
+                statusEl.textContent = '支付成功，请返回扩展并点击刷新';
+              } else if (event && event.name === 'checkout.closed') {
+                statusEl.textContent = '结账窗口已关闭。如果已支付，请返回扩展并点击刷新。';
+              }
+            }
+          });
+          statusEl.textContent = '已打开 Paddle 结账窗口，请完成 $1 支付';
+          retryBtn.style.display = 'inline-block';
+        } catch (err) {
+          statusEl.textContent = '打开结账页失败：' + err.message;
+          retryBtn.style.display = 'inline-block';
+        }
+      }
+
+      retryBtn.addEventListener('click', openCheckout);
+      openCheckout();
+    })();
+  </script>
+</body>
+</html>
