@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="记忆匣 MemoBox Chrome 扩展隐私政策 — 本扩展不收集、不上传、不存储任何用户数据。" />
+  <title>隐私政策 · 记忆匣 MemoBox</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:        #3B82F6;
+      --blue-light:  #EFF6FF;
+      --blue-dark:   #1D4ED8;
+      --navy:        #1E293B;
+      --text:        #111827;
+      --text-sub:    #6B7280;
+      --border:      #E5E7EB;
+      --bg:          #F9FAFB;
+      --surface:     #FFFFFF;
+      --green:       #10B981;
+      --green-light: #ECFDF5;
+      --green-border:#A7F3D0;
+      --radius:      10px;
+      --font: 'Inter', system-ui, -apple-system, 'Segoe UI', 'PingFang SC',
+              'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    /* ── Layout ── */
+    .page-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* ── Header ── */
+    .site-header {
+      background: var(--navy);
+      padding: 0 20px;
+    }
+
+    .site-header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 0;
+    }
+
+    .header-logo {
+      width: 36px;
+      height: 36px;
+      background: var(--blue);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .header-logo svg { display: block; }
+
+    .header-brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .header-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      margin-top: 1px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 52px 0 40px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 44px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 18px;
+      height: 2px;
+      background: var(--blue);
+      border-radius: 2px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 5vw, 36px);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero-meta {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    /* ── Zero-data Banner ── */
+    .zero-data-banner {
+      background: var(--green-light);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 44px;
+    }
+
+    .zero-data-icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .zero-data-icon svg { display: block; }
+
+    .zero-data-text strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: #065F46;
+      margin-bottom: 4px;
+    }
+
+    .zero-data-text p {
+      font-size: 14px;
+      color: #047857;
+      line-height: 1.6;
+    }
+
+    /* ── Section ── */
+    .section {
+      margin-bottom: 44px;
+    }
+
+    .section-number {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-light);
+      padding: 2px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .section h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .section p {
+      color: #374151;
+      margin-bottom: 12px;
+    }
+
+    .section p:last-child { margin-bottom: 0; }
+
+    /* ── Data Table ── */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 18px 0;
+      font-size: 14px;
+    }
+
+    .data-table thead {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .data-table thead th {
+      padding: 11px 16px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+
+    .data-table tbody tr:nth-child(even) {
+      background: var(--bg);
+    }
+
+    .data-table tbody tr:hover {
+      background: var(--blue-light);
+    }
+
+    .data-table td {
+      padding: 11px 16px;
+      border-top: 1px solid var(--border);
+      color: #374151;
+      vertical-align: top;
+    }
+
+    .data-table td:first-child {
+      font-weight: 500;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .tag-no {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-light);
+      border: 1px solid var(--green-border);
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* ── Permissions List ── */
+    .perm-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .perm-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .perm-icon {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background: var(--blue-light);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .perm-icon svg { display: block; }
+
+    .perm-body strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .perm-body span {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 44px 0;
+    }
+
+    /* ── Contact Card ── */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      background: var(--blue-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-icon svg { display: block; }
+
+    .contact-body h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .contact-body p {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--blue);
+      background: var(--blue-light);
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1px solid #BFDBFE;
+      transition: background 0.15s;
+    }
+
+    .contact-email:hover {
+      background: #DBEAFE;
+      text-decoration: none;
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      background: var(--navy);
+      padding: 24px 20px;
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .site-footer p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.7;
+    }
+
+    .site-footer a {
+      color: rgba(255,255,255,0.55);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .zero-data-banner { flex-direction: column; gap: 12px; }
+      .contact-card { flex-direction: column; gap: 14px; }
+      .data-table { font-size: 13px; }
+      .data-table thead th,
+      .data-table td { padding: 9px 12px; }
+      .hero { padding: 36px 0 32px; }
+    }
+
+    /* ── Dark Mode ── */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:          #111827;
+        --surface:     #1F2937;
+        --navy:        #0F172A;
+        --text:        #F9FAFB;
+        --text-sub:    #9CA3AF;
+        --border:      #374151;
+        --blue-light:  rgba(59,130,246,0.12);
+        --green-light: rgba(16,185,129,0.1);
+        --green-border:rgba(16,185,129,0.25);
+      }
+      .zero-data-text strong { color: #6EE7B7; }
+      .zero-data-text p      { color: #34D399; }
+      .data-table tbody tr:nth-child(even) { background: rgba(255,255,255,0.03); }
+      .data-table tbody tr:hover { background: rgba(59,130,246,0.08); }
+      .data-table td { color: #D1D5DB; }
+      .section p { color: #D1D5DB; }
+      .perm-body span { color: #9CA3AF; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── 顶部导航 ── -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="header-logo" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <rect x="1" y="1" width="8" height="8" rx="2" fill="white" fill-opacity="0.9"/>
+        <rect x="11" y="1" width="8" height="8" rx="2" fill="white" fill-opacity="0.5"/>
+        <rect x="1" y="11" width="8" height="8" rx="2" fill="white" fill-opacity="0.3"/>
+        <rect x="11" y="11" width="8" height="8" rx="2" fill="white" fill-opacity="0.7"/>
+      </svg>
+    </div>
+    <div class="header-brand">
+      <span class="header-name">记忆匣 MemoBox</span>
+      <span class="header-sub">Chrome Extension · 一键导出 AI 对话</span>
+    </div>
+  </div>
+</header>
+
+<!-- ── 主体内容 ── -->
+<div class="page-wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-eyebrow">Privacy Policy</div>
+    <h1>隐私政策</h1>
+    <p class="hero-meta">
+      最后更新：2026 年 3 月 25 日 &nbsp;·&nbsp;
+      适用于：记忆匣 MemoBox Chrome 扩展（所有版本）
+    </p>
+  </div>
+
+  <!-- 零数据声明横幅 -->
+  <div class="zero-data-banner" role="note" aria-label="核心隐私承诺">
+    <div class="zero-data-icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M4 10.5l4 4 8-8" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="zero-data-text">
+      <strong>核心承诺：本扩展不收集、不上传、不存储任何用户数据</strong>
+      <p>
+        所有对话提取与格式转换操作均在您的本地浏览器中完成，
+        不与任何服务器通信，不需要账号，不需要网络权限。
+        您的对话内容永远不会离开您的设备。
+      </p>
+    </div>
+  </div>
+
+  <!-- 1. 概述 -->
+  <div class="section">
+    <span class="section-number">01</span>
+    <h2>概述</h2>
+    <p>
+      记忆匣 MemoBox（以下简称"本扩展"）是一款 Chrome 浏览器扩展，
+      其唯一功能是帮助用户将 ChatGPT、Claude、DeepSeek 等 AI 平台上的
+      对话内容提取并转换为 Markdown 格式，以便复制或下载保存。
+    </p>
+    <p>
+      本隐私政策说明本扩展在运行过程中如何处理（或不处理）您的个人信息。
+      如果您对本政策有任何疑问，请通过页面底部的联系方式与我们联系。
+    </p>
+  </div>
+
+  <!-- 2. 数据收集 -->
+  <div class="section">
+    <span class="section-number">02</span>
+    <h2>我们收集哪些数据</h2>
+    <p>
+      <strong>简短回答：什么都不收集。</strong>
+      下表列出了常见扩展可能涉及的数据类型，以及本扩展的实际处理方式：
+    </p>
+
+    <table class="data-table" aria-label="数据收集情况一览">
+      <thead>
+        <tr>
+          <th>数据类型</th>
+          <th>是否收集</th>
+          <th>说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>对话内容</td>
+          <td><span class="tag-no">✓ 不收集</span></td>
+          <td>仅在本地读取并转换，转换后的文本只存在于您的剪贴板或下载文件中，不经过任何服务器。</td>
+        </tr>
+        <tr>
+          <td>账号与登录信息</td>
+          <td><span class="tag-no">✓ 不收集</span></td>
+          <td>本扩展不要求登录，也不读取任何平台的账号信息或 Cookie。</td>
+        </tr>
+        <tr>
+          <td>浏览历史 / URL</td>
+          <td><span class="tag-no">✓ 不收集</span></td>
+          <td>本扩展仅读取当前激活标签页的 URL 以判断平台类型，不记录、不上传任何 URL。</td>
+        </tr>
+        <tr>
+          <td>设备信息</td>
+          <td><span class="tag-no">✓ 不收集</span></td>
+          <td>不收集操作系统、浏览器版本、IP 地址或任何设备标识符。</td>
+        </tr>
+        <tr>
+          <td>使用统计 / 崩溃报告</td>
+          <td><span class="tag-no">✓ 不收集</span></td>
+          <td>不集成任何分析 SDK（如 Google Analytics、Mixpanel 等），不上报任何使用行为。</td>
+        </tr>
+        <tr>
+          <td>本地存储（localStorage / IndexedDB）</td>
+          <td><span class="tag-no">✓ 不使用</span></td>
+          <td>本扩展不在浏览器本地存储中写入任何数据，关闭弹窗后所有内容即消失。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 3. 权限说明 -->
+  <div class="section">
+    <span class="section-number">03</span>
+    <h2>扩展权限说明</h2>
+    <p>
+      本扩展在安装时申请了以下最小权限集，每项权限均有明确且唯一的用途：
+    </p>
+
+    <ul class="perm-list" aria-label="权限列表">
+      <li class="perm-item">
+        <div class="perm-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="1" y="4" width="14" height="9" rx="2" stroke="#3B82F6" stroke-width="1.4"/>
+            <path d="M5 4V3a3 3 0 0 1 6 0v1" stroke="#3B82F6" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="perm-body">
+          <strong>activeTab</strong>
+          <span>
+            仅在用户主动点击扩展图标时，临时访问当前激活标签页的 DOM 内容，
+            用于提取对话文本。不访问其他标签页，不在后台持续运行。
+          </span>
+        </div>
+      </li>
+      <li class="perm-item">
+        <div class="perm-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M8 3v10" stroke="#3B82F6" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="8" cy="8" r="6.5" stroke="#3B82F6" stroke-width="1.4"/>
+          </svg>
+        </div>
+        <div class="perm-body">
+          <strong>scripting</strong>
+          <span>
+            用于将内容脚本（content.js）注入当前页面以读取对话 DOM 结构。
+            脚本仅执行文本提取逻辑，不修改页面内容，不访问网络。
+          </span>
+        </div>
+      </li>
+      <li class="perm-item">
+        <div class="perm-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M2 4h12M2 8h8M2 12h10" stroke="#3B82F6" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="perm-body">
+          <strong>host_permissions（chatgpt.com、claude.ai、chat.deepseek.com）</strong>
+          <span>
+            限定脚本注入范围，仅允许在上述三个 AI 对话平台上运行，
+            不对其他任何网站生效。
+          </span>
+        </div>
+      </li>
+    </ul>
+
+    <p>
+      本扩展<strong>不申请</strong>以下敏感权限：
+      <code>storage</code>、<code>cookies</code>、<code>history</code>、
+      <code>bookmarks</code>、<code>identity</code>、<code>webRequest</code>
+      或任何网络请求相关权限。
+    </p>
+  </div>
+
+  <!-- 4. 数据流转 -->
+  <div class="section">
+    <span class="section-number">04</span>
+    <h2>数据如何流转</h2>
+    <p>
+      本扩展的完整数据流如下，全程在本地完成，无任何外部通信：
+    </p>
+    <ol style="padding-left: 20px; color: #374151; line-height: 2;">
+      <li>用户在 AI 对话页面点击扩展图标，触发弹窗（Popup）。</li>
+      <li>用户点击「提取对话」按钮，Popup 通过 Chrome 消息 API 向当前页面注入内容脚本。</li>
+      <li>内容脚本读取页面 DOM，提取对话文本，转换为 Markdown 字符串后返回 Popup。</li>
+      <li>Markdown 文本显示在 Popup 的预览区域，用户可选择「复制」或「下载」。</li>
+      <li>复制操作将文本写入系统剪贴板；下载操作在本地生成 <code>.md</code> 文件。</li>
+      <li>用户关闭 Popup 后，内存中的文本即被释放，不留任何痕迹。</li>
+    </ol>
+  </div>
+
+  <!-- 5. 第三方服务 -->
+  <div class="section">
+    <span class="section-number">05</span>
+    <h2>第三方服务</h2>
+    <p>
+      本扩展<strong>不集成任何第三方服务</strong>，包括但不限于：
+      广告网络、数据分析平台、崩溃监控服务、CDN 内容分发网络或外部 API。
+    </p>
+    <p>
+      本扩展的弹窗界面通过 Google Fonts 加载 Inter 字体（仅在有网络连接时），
+      该请求由 Google 的字体服务处理。如您希望避免此请求，
+      可在本地部署时将字体文件替换为本地版本。
+      除此之外，本扩展不发起任何其他网络请求。
+    </p>
+  </div>
+
+  <!-- 6. 儿童隐私 -->
+  <div class="section">
+    <span class="section-number">06</span>
+    <h2>儿童隐私</h2>
+    <p>
+      本扩展不面向 13 岁以下儿童，也不故意收集儿童的个人信息。
+      由于本扩展不收集任何用户数据，因此不存在儿童数据处理的风险。
+    </p>
+  </div>
+
+  <!-- 7. 政策变更 -->
+  <div class="section">
+    <span class="section-number">07</span>
+    <h2>政策变更</h2>
+    <p>
+      如本隐私政策发生实质性变更，我们将在 Chrome Web Store 的扩展说明页面
+      和本页面顶部更新"最后更新"日期。
+      建议您定期查阅本页面以了解最新政策。
+    </p>
+    <p>
+      继续使用本扩展即表示您接受更新后的隐私政策。
+      如您不同意变更内容，请卸载本扩展。
+    </p>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- 8. 联系方式 -->
+  <div class="section">
+    <span class="section-number">08</span>
+    <h2>联系我们</h2>
+    <p>
+      如您对本隐私政策有任何疑问、建议或投诉，欢迎通过以下方式联系：
+    </p>
+    <div class="contact-card">
+      <div class="contact-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <rect x="2" y="5" width="18" height="13" rx="2.5" stroke="#3B82F6" stroke-width="1.5"/>
+          <path d="M2 8l9 6 9-6" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="contact-body">
+        <h3>开发者邮箱</h3>
+        <p>
+          我们会在收到邮件后的 7 个工作日内回复。
+          请在邮件主题中注明「MemoBox 隐私政策」以便快速处理。
+        </p>
+        <a class="contact-email" href="mailto:lyricliu1@gmail.com">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <rect x="1" y="3" width="12" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M1 5l6 4 6-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          lyricliu1@gmail.com
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page-wrap -->
+
+<!-- ── 页脚 ── -->
+<footer class="site-footer">
+  <p>
+    &copy; 2026 记忆匣 MemoBox &nbsp;·&nbsp;
+    Chrome Extension &nbsp;·&nbsp;
+    <a href="mailto:lyricliu1@gmail.com">lyricliu1@gmail.com</a>
+  </p>
+  <p style="margin-top: 6px;">
+    本扩展遵守
+    <a href="https://developer.chrome.com/docs/webstore/program-policies/" target="_blank" rel="noopener">
+      Chrome Web Store 开发者计划政策
+    </a>
+  </p>
+</footer>
+
+</body>
+</html>
